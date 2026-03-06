@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex Controller</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>Codex Controller</h1>
+          <p id="status-line">Ready</p>
+        </div>
+        <button id="open-options" class="ghost" type="button">Settings</button>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <section id="timeline" class="timeline" aria-label="Agent steps timeline"></section>
+
+      <section class="quick-actions">
+        <button type="button" data-quick="Summarize the current page in short bullet points.">Summarize</button>
+        <button type="button" data-quick="Extract the top useful links from this page.">Extract Links</button>
+        <button type="button" data-quick="Find the main call-to-action and click it.">Click Main CTA</button>
+        <button type="button" data-quick="Use vision_click to click the main action button shown on screen.">Vision Click</button>
+        <button type="button" data-quick="Use vision_type to type 'Hello from AI' into the main input box, then press Enter.">Vision Type</button>
+      </section>
+
+      <form id="chat-form" class="composer">
+        <textarea
+          id="prompt"
+          rows="3"
+          placeholder="Ask the agent to control the current tab..."
+          required
+        ></textarea>
+        <div class="composer-actions">
+          <button id="reset-chat" class="ghost" type="button">Reset</button>
+          <button id="send" type="submit">Send</button>
+        </div>
+      </form>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex Controller Settings</title>
+    <style>
+      :root {
+        --bg: #f2f5f8;
+        --panel: #ffffff;
+        --line: #d0d6de;
+        --ink: #12161d;
+        --muted: #4a5565;
+        --accent: #0a7b83;
+      }
+
+      body {
+        margin: 0;
+        font: 14px/1.5 "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: linear-gradient(160deg, #e9f4f5, var(--bg));
+      }
+
+      main {
+        max-width: 780px;
+        margin: 20px auto;
+        padding: 18px;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 8px 24px rgba(5, 26, 38, 0.06);
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      label {
+        display: block;
+        margin-top: 12px;
+        font-weight: 600;
+      }
+
+      input,
+      select {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        margin-top: 4px;
+        font: inherit;
+      }
+
+      p.hint {
+        margin: 6px 0 0;
+        color: var(--muted);
+      }
+
+      #proxy-fields,
+      #direct-fields {
+        margin-top: 4px;
+      }
+
+      #direct-fields {
+        display: none;
+      }
+
+      .actions {
+        margin-top: 16px;
+        display: flex;
+        gap: 8px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font: inherit;
+        color: #fff;
+        background: var(--accent);
+        cursor: pointer;
+      }
+
+      #status {
+        margin-top: 12px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="panel">
+        <h1>Codex Controller Settings</h1>
+        <p class="hint">
+          Recommended: run in Proxy mode so API key stays on your server.
+        </p>
+
+        <form id="settings-form">
+          <label for="connectionMode">Connection mode</label>
+          <select id="connectionMode">
+            <option value="proxy">Proxy (recommended)</option>
+            <option value="direct">Direct API (dev only)</option>
+          </select>
+
+          <div id="proxy-fields">
+            <label for="proxyUrl">Proxy URL</label>
+            <input id="proxyUrl" type="text" placeholder="http://localhost:8787" />
+
+            <label for="proxyToken">Proxy bearer token (optional)</label>
+            <input id="proxyToken" type="password" placeholder="your-proxy-token" autocomplete="off" />
+          </div>
+
+          <div id="direct-fields">
+            <label for="apiKey">API key</label>
+            <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+
+            <label for="baseUrl">Base URL</label>
+            <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+          </div>
+
+          <p class="hint">Model and max steps apply to both modes.</p>
+
+          <label for="model">Model</label>
+          <input id="model" type="text" placeholder="gpt-4.1-mini" />
+
+          <label for="visionModel">Vision model (for screenshot click)</label>
+          <input id="visionModel" type="text" placeholder="gpt-4.1-mini" />
+          <p class="hint">Use a model that supports image input for vision_click.</p>
+
+          <label for="maxSteps">Max tool steps per request</label>
+          <input id="maxSteps" type="number" min="1" max="12" step="1" />
+
+          <div class="actions">
+            <button type="submit">Save</button>
+          </div>
+          <p id="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

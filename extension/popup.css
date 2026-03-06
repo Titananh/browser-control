@@ -1,0 +1,248 @@
+:root {
+  --bg: #f4efe6;
+  --panel: #fffaf2;
+  --ink: #1d1a16;
+  --muted: #5a534d;
+  --line: #d8cfc2;
+  --accent: #116466;
+  --accent-2: #ffcb77;
+  --user: #d9f2ec;
+  --assistant: #f2e6d9;
+  --tool: #e8edf5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 380px;
+  color: var(--ink);
+  font: 14px/1.4 "Segoe UI", "Trebuchet MS", sans-serif;
+  background: radial-gradient(circle at 10% 10%, #fff7e8, var(--bg) 60%);
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  height: 600px;
+  border: 1px solid var(--line);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(135deg, #fff6e8, #f8f2e8);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.topbar p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.messages {
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--panel);
+}
+
+.bubble {
+  border-radius: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubble.user {
+  background: var(--user);
+  align-self: flex-end;
+}
+
+.bubble.assistant {
+  background: var(--assistant);
+  align-self: flex-start;
+}
+
+.bubble.tool {
+  background: var(--tool);
+  font-size: 12px;
+  align-self: center;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.quick-actions button {
+  flex: 1 1 48%;
+  font-size: 12px;
+}
+
+.composer {
+  padding: 10px;
+  background: #fff;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 70px;
+  max-height: 140px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  font: inherit;
+  background: #fffefb;
+}
+
+.composer-actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---- Timeline ---- */
+.timeline {
+  display: none;
+  overflow-y: auto;
+  max-height: 160px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--line);
+  background: #faf8f5;
+}
+
+.timeline.active {
+  display: block;
+}
+
+.timeline-step {
+  position: relative;
+  padding: 4px 0 4px 20px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.timeline-step::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+
+.timeline-step:last-child::before {
+  bottom: 50%;
+}
+
+.timeline-step::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: #fff;
+  z-index: 1;
+}
+
+.timeline-step.step-thinking::after {
+  border-color: #b0a090;
+  background: #f5efe6;
+}
+
+.timeline-step.step-tool_call::after {
+  border-color: var(--accent);
+  background: #d9f2ec;
+}
+
+.timeline-step.step-tool_result.step-ok::after {
+  border-color: #27ae60;
+  background: #d5f5e3;
+}
+
+.timeline-step.step-tool_result.step-fail::after {
+  border-color: #e74c3c;
+  background: #fadbd8;
+}
+
+.timeline-step.step-answer::after {
+  border-color: var(--accent-2);
+  background: #fff7e0;
+}
+
+.timeline-step .step-label {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.timeline-step .step-detail {
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.timeline-step.step-thinking .step-detail {
+  font-style: italic;
+  color: var(--muted);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.timeline-step.step-thinking::after {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Codex Chrome Controller",
+  "version": "1.0.0",
+  "description": "Control Chrome with GPT/Codex API via tool-calling agent.",
+  "permissions": ["tabs", "scripting", "storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Codex Controller",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
